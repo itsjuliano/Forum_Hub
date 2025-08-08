@@ -15,7 +15,7 @@ import java.time.ZoneOffset;
 @Service
 public class TokenService {
 
-    @Value("${jwt.secret}")
+    @Value("${api.security.token.secret}")
     private String secret;
 
     public String gerarToken(Usuario usuario){
@@ -24,7 +24,7 @@ public class TokenService {
             return JWT.create()
                     .withIssuer("API Forum.hub")
                     .withSubject(usuario.getLogin())
-                    .withExpiresAt(dataEpiracao())
+                    .withExpiresAt(dataExpiracao())
                     .sign(algoritmo);
         } catch (JWTCreationException exception){
             throw new RuntimeException("Erro ao gerar token jwt", exception);
@@ -45,7 +45,7 @@ public class TokenService {
         }
     }
 
-    private Instant dataEpiracao() {
+    private Instant dataExpiracao() {
         return LocalDateTime.now().plusHours(1).toInstant(ZoneOffset.of("-03:00")); // adiciona um horário de 1 hora de validação de token de acordo com o horário padrão do Brasil
     }
 }
